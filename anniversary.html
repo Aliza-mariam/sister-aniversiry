@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy 1st Anniversary</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#4a0d1c;--rose:#a3324f;--blush:#f8dce2;--cream:#fff8f3;--gold:#c9a15a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cormorant Garamond',Georgia,serif;background:var(--blush);color:var(--wine);text-align:center;font-size:1.25rem;line-height:1.5;overflow-x:hidden}
+body.locked{overflow:hidden}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.15}
+h1{font-size:clamp(3.2rem,12vw,6rem)}
+h2{font-size:clamp(2.4rem,8vw,3.6rem)}
+button{font:700 1.15rem 'Cormorant Garamond',serif;background:var(--cream);color:var(--wine);border:2px solid var(--gold);border-radius:40px;padding:.6rem 1.6rem;cursor:pointer}
+button:hover{background:var(--gold)}
+#intro{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;padding:1rem;color:var(--cream);background:radial-gradient(circle,#6e1a2e,#2b050f);transition:opacity 1s,visibility 1s}
+#intro.hide{opacity:0;visibility:hidden}
+.seal{font-size:5rem;animation:beat 1.4s infinite}
+@keyframes beat{50%{transform:scale(1.15)}}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:1rem 1rem 3rem;background:radial-gradient(circle at 50% 30%,#fff,var(--blush) 70%)}
+#tree{position:relative;width:min(90vw,420px);height:min(80vw,370px)}
+#tree span{position:absolute;transform:translate(-50%,-50%) scale(0);animation:pop .6s forwards}
+@keyframes pop{to{transform:translate(-50%,-50%) scale(1)}}
+.trunk{width:6px;height:14vh;background:var(--wine);border-radius:6px;margin-top:-20px}
+.chapter{padding:4rem 1.2rem;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
+.chapter:nth-of-type(odd){background:var(--wine);color:var(--cream)}
+.year{font-size:1.6rem;color:var(--gold);font-weight:700}
+.photo{width:min(80vw,340px);background:#fff;padding:12px 12px 44px;box-shadow:0 14px 34px #0005;transform:rotate(-3deg);transition:transform .8s}
+.chapter.active .photo{transform:rotate(0) scale(1.06)}
+.photo div,.grid div{aspect-ratio:4/5;background:linear-gradient(135deg,#f3b8c4,#e9d2a6);display:flex;align-items:center;justify-content:center;color:var(--wine);position:relative;overflow:hidden}
+img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;width:min(100%,900px)}
+.grid div{border:6px solid #fff}
+.record{width:170px;height:170px;border-radius:50%;background:repeating-radial-gradient(#111 0 3px,#2a2a2a 4px 5px);display:flex;align-items:center;justify-content:center}
+.record::after{content:'♥';width:62px;height:62px;border-radius:50%;background:var(--rose);color:#fff;display:flex;align-items:center;justify-content:center}
+.playing .record{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#music{position:fixed;top:12px;right:12px;z-index:5;font-size:1rem;padding:.4rem 1rem}
+.fall{position:fixed;top:-30px;pointer-events:none;color:var(--rose);animation:fall 8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.2}}
+p{max-width:34rem}
+.letter{max-width:40rem;background:var(--cream);color:var(--wine);padding:2rem 1.5rem;border:2px solid var(--gold);outline:8px solid var(--cream);border-radius:4px;box-shadow:0 14px 34px #0004;display:flex;flex-direction:column;align-items:center;gap:1rem}
+#bye{background:radial-gradient(circle,#fff,var(--blush) 70%);color:var(--wine)}
+.kiss{position:relative;font-size:8rem;line-height:1;background:#fff;border-radius:50%;padding:1.5rem;border:4px dashed var(--rose);animation:beat 1.6s infinite}
+.kiss i{position:absolute;right:10%;top:55%;font-size:2.6rem;font-style:normal;animation:fly 2.4s ease-out infinite}
+.kiss i:nth-of-type(2){animation-delay:.8s}
+.kiss i:nth-of-type(3){animation-delay:1.6s}
+@keyframes fly{from{transform:translate(0,0) scale(.4)}to{transform:translate(90px,-170px) scale(1.4);opacity:0}}
+.env{position:relative;width:180px;height:120px;padding:0;border-radius:6px;background:#f3c6cf;overflow:hidden}
+.env:hover{background:#f7d3da}
+.env::before{content:'';position:absolute;inset:0;background:#e5a3b2;clip-path:polygon(0 0,100% 0,50% 60%);transition:clip-path .5s}
+.env.open::before{clip-path:polygon(0 0,100% 0,50% 8%)}
+.env span{position:relative;font-size:2.4rem;top:8px}
+#memgrid[hidden]{display:none}
+#memgrid div{opacity:0;animation:out .7s forwards}
+@keyframes out{from{opacity:0;transform:translateY(-120px) scale(.2) rotate(-20deg)}to{opacity:1;transform:none}}
+#bye h2.final{font:italic 500 clamp(1.8rem,6vw,2.8rem)/1.4 'Cormorant Garamond',Georgia,serif;letter-spacing:.02em}
+.grid div{transition:scale .35s,box-shadow .35s;cursor:pointer}
+.grid div:hover,.grid div:active{scale:1.12;z-index:2;box-shadow:0 14px 30px #0007}
+.sign{font:2rem 'Great Vibes',cursive}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.fall{display:none}}
+</style>
+</head>
+<body class="locked">
+
+<div id="intro">
+  <div class="seal">💌</div>
+  <h1>Happy Anniversary!</h1>
+  <p>A little surprise for you two. Turn your volume up.</p>
+  <button onclick="openSite()">Continue</button>
+</div>
+
+<button id="music" onclick="toggleMusic()">♫ Music</button>
+
+<header class="hero">
+  <div id="tree"></div>
+  <div class="trunk"></div>
+  <h1>Happy 1st Anniversary</h1>
+  <p id="names"></p>
+  <p><button onclick="playStory()">▶ Play our story</button></p>
+</header>
+
+<main id="story"></main>
+
+<section class="chapter" id="wedding">
+  <h2>Our wedding day</h2>
+  <div class="grid" id="gallery"></div>
+</section>
+
+<section class="chapter" id="memories">
+  <h2>Our memories</h2>
+  <button class="env" id="env" aria-expanded="false" onclick="openEnv()"><span>💌</span></button>
+  <p id="envhint">Envelope par click karein</p>
+  <div class="grid" id="memgrid" hidden></div>
+</section>
+
+<section class="chapter" id="note">
+  <div class="letter">
+    <h2>Dear Api &amp; Bhai,</h2>
+    <p>Happy first anniversary! One year ago you began a new chapter, and watching you two share it has made my heart so happy.</p>
+    <p>Api, you will always be my favourite person to run to. Bhai, thank you for keeping her smiling and for becoming a part of our family.</p>
+    <p>May your home always be full of laughter, your fights be short, and your love grow sweeter every year. Ameen.</p>
+    <p class="sign">With all my love,<br>Aliza 💕</p>
+  </div>
+</section>
+
+<section class="chapter" id="end">
+  <div class="record"></div>
+  <h2>Forever to go</h2>
+  <p id="wish"></p>
+  <p><button onclick="playStory()">Hear it again</button></p>
+</section>
+
+<section class="chapter" id="bye">
+  <div class="kiss"><span>😘</span><i>💋</i><i>💖</i><i>💕</i></div>
+  <h2>LOVE YOU API</h2>
+  <p>hamesha khush raho</p>
+  <h2 class="final">Again, Happy 1st Anniversary<br>API &amp; BHAI</h2>
+</section>
+
+<script>
+/* ========= YAHAN APNI DETAILS BADLEIN ========= */
+const NAMES = "Api & Bhai";
+const SONG  = "i-found-a-girl.aac";
+const WISH  = "May your love keep blooming every single year. With all my love, Aliza.";
+const CHAPTERS = [
+  {year:"2019", title:"We first met", photo:"met.jpeg",
+   text:"In 2019, we met for the first time. We had no idea that one hello would change everything."},
+  {year:"2021", title:"We got engaged", photo:"engaged.jpg",
+   text:"In 2021, we got engaged, and our two hearts made a promise."},
+  {year:"2025", title:"We got married", photo:"married.jpeg",
+   text:"In 2025, we got married, and our forever officially began."}
+];
+const GALLERY = ["w1.jpeg","w2.jpeg","w3.jpeg","w4.jpeg","w5.jpeg","w6.jpeg","w7.jpeg","w8.jpeg","w9.jpeg","w10.jpeg"];
+/* ============================================== */
+
+const $ = id => document.getElementById(id);
+const pic = f => `${f}<img src="${f}" alt="" onerror="this.remove()">`;
+$("names").textContent = NAMES;
+$("wish").textContent = WISH;
+$("story").innerHTML = CHAPTERS.map((c,i) => `
+  <section class="chapter" id="c${i}">
+    <span class="year">${c.year}</span>
+    <h2>${c.title}</h2>
+    <div class="photo"><div>${pic(c.photo)}</div></div>
+    <p>${c.text}</p>
+  </section>`).join("");
+$("gallery").innerHTML = GALLERY.map(f => `<div>${pic(f)}</div>`).join("");
+
+const MEMORIES = ["m1.jpg","m2.jpg","m3.jpg","m4.jpg","m5.jpg","m6.jpg","m7.jpg","m8.jpg","m9.jpg","m10.jpg"];
+function openEnv() {
+  const g = $("memgrid"), open = g.hidden;
+  g.hidden = !open;
+  $("env").classList.toggle("open", open);
+  $("env").setAttribute("aria-expanded", open);
+  $("envhint").textContent = open ? "Band karne ke liye dobara click karein" : "Envelope par click karein";
+}
+$("memgrid").innerHTML = MEMORIES.map((f,i) => `<div style="animation-delay:${i*.18}s">${pic(f)}</div>`).join("");
+
+/* Heart tree */
+for (let i = 0; i < 170; i++) {
+  const t = Math.random()*2*Math.PI, r = Math.sqrt(Math.random());
+  const x = 16*Math.sin(t)**3, y = 13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+  const s = document.createElement("span");
+  s.textContent = "♥";
+  s.style.cssText = `left:${50+x*r*2.9}%;top:${44-y*r*3}%;color:${["#a3324f","#d4607c","#c9a15a","#7c1d38"][i%4]};font-size:${18+Math.random()*16}px;animation-delay:${Math.random()*2}s`;
+  $("tree").appendChild(s);
+}
+
+/* Music: song.mp3, warna halki si tune */
+const song = new Audio(SONG);
+song.loop = true; song.volume = .5;
+let wantMusic = false, speaking = false, useTune = false, ctx, timer, step = 0;
+song.onerror = () => { useTune = true; syncMusic(); };
+
+function note() {
+  const f = [262,330,392,494,392,330,220,262,330,392,330,262][step++ % 12];
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.frequency.value = f;
+  g.gain.setValueAtTime(.07, ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime+1.2);
+  o.connect(g).connect(ctx.destination);
+  o.start(); o.stop(ctx.currentTime+1.2);
+}
+function syncMusic() {
+  const on = wantMusic && !speaking;
+  song.pause(); clearInterval(timer);
+  if (on && useTune) { ctx = ctx || new AudioContext(); ctx.resume(); timer = setInterval(note, 500); }
+  else if (on) song.play().catch(() => {});
+  document.body.classList.toggle("playing", on);
+  $("music").textContent = wantMusic ? "♫ Pause music" : "♫ Play music";
+}
+function toggleMusic() { wantMusic = !wantMusic; syncMusic(); }
+
+function openSite() {
+  $("intro").classList.add("hide");
+  document.body.classList.remove("locked");
+  wantMusic = true; syncMusic();
+}
+
+/* AI voice story: voice ke waqt song band */
+let run = 0;
+function playStory() {
+  if (!("speechSynthesis" in window)) return alert("Is browser mein voice support nahi. Chrome try karein.");
+  speechSynthesis.cancel();
+  const id = ++run;
+  speaking = true; syncMusic();
+  let i = 0;
+  (function next() {
+    if (id !== run) return;
+    document.querySelectorAll(".active").forEach(e => e.classList.remove("active"));
+    if (i >= CHAPTERS.length) {
+      $("wedding").scrollIntoView();
+      speaking = false; syncMusic();
+      return;
+    }
+    const el = $("c"+i), u = new SpeechSynthesisUtterance(CHAPTERS[i].text);
+    el.classList.add("active"); el.scrollIntoView({block:"center"});
+    u.lang = "en-US"; u.rate = .88; u.pitch = 1.1;
+    const v = speechSynthesis.getVoices().find(v => /female|zira|samantha|aria|jenny|google uk english female/i.test(v.name));
+    if (v) u.voice = v;
+    u.onend = u.onerror = () => { i++; setTimeout(next, 900); };
+    window.current = u;
+    speechSynthesis.speak(u);
+  })();
+}
+
+/* Website khulte hi song; browser roke to pehle click par */
+wantMusic = true; syncMusic();
+document.addEventListener("click", e => {
+  if (e.target.id !== "music" && wantMusic) syncMusic();
+}, {once:true});
+
+setInterval(() => {
+  if (document.hidden) return;
+  const h = document.createElement("span");
+  h.className = "fall"; h.textContent = "♥";
+  h.style.left = Math.random()*100 + "vw";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 8000);
+}, 700);
+</script>
+</body>
+</html>
